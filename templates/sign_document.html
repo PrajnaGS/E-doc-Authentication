@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form method="post" onsubmit="return saveSignature()">
+
+    <div class="bottom-text">
+        Draw your signature to approve this transfer.
+    </div>
+
+    <div class="signature-box">
+
+        <canvas id="sigCanvas"></canvas>
+
+        <div class="signature-hint">
+            Sign here
+        </div>
+
+    </div>
+
+    <input
+        type="hidden"
+        id="signature_data"
+        name="signature_data"
+    >
+
+    <button
+        type="button"
+        class="secondary"
+        onclick="clearSignature()"
+    >
+        Retry
+    </button>
+
+    <button
+        type="submit"
+        class="primary"
+    >
+        Next
+    </button>
+
+</form>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("sigCanvas");
+    const form = document.querySelector("form");
+    const signatureInput = document.getElementById("signature_data");
+
+    const ctx = canvas.getContext("2d");
+
+    let drawing = false;
+
+    // ============================================
+    // SET CANVAS SIZE
+    // ============================================
+
+    function resizeCanvas() {
+
+        const rect = canvas.parentElement.getBoundingClientRect();
+
+        canvas.width = rect.width;
+        canvas.height = 250;
+
+        // BLACK BACKGROUND
+        ctx.fillStyle = "#181818";
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        // WHITE SIGNATURE
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+    }
+
+    resizeCanvas();
+
+    window.addEventListener("resize", resizeCanvas);
+
+
+    // ============================================
+    // GET MOUSE / TOUCH POSITION
+    // ============================================
+
+    function getPosition(event) {
+
+        const rect = canvas.getBoundingClientRect();
+
+        let clientX;
+        let clientY;
+
+        if (event.touches && event.touches.length > 0) {
+
+            clientX = event.touches[0].clientX;
+            clientY = event.touches[0].clientY;
+
+        } else if (
+            event.changedTouches &&
+            event.changedTouches.length > 0
+        ) {
+
+            clientX = event.changedTouches[0].clientX;
+            clientY = event.changedTouches[0].clientY;
+
+        } else {
+
+            clientX = event.clientX;
+            clientY = event.clientY;
+        }
+
+        return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+        };
+    }
+
+
+    // ============================================
+    // START DRAWING
+    // ============================================
+
+    function startDrawing(event) {
+
+        event.preventDefault();
+
+        drawing = true;
+
+        const pos = getPosition(event);
+
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+    }
+
+
+    // ============================================
+    // DRAW
+    // ============================================
+
+    function draw(event) {
+
+        if (!drawing) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const pos = getPosition(event);
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+    }
+
+
+    // ============================================
+    // STOP DRAWING
+    // ============================================
+
+    function stopDrawing(event) {
+
+        if (!drawing) {
+            return;
+        }
+
+        event.preventDefault();
+
+        drawing = false;
+
+        ctx.closePath();
+    }
+
+
+    // ============================================
+    // MOUSE
+    // ============================================
+
+    canvas.addEventListener(
+        "mousedown",
+        startDrawing
+    );
+
+    canvas.addEventListener(
+        "mousemove",
+        draw
+    );
+
+    canvas.addEventListener(
+        "mouseup",
+        stopDrawing
+    );
+
+    canvas.addEventListener(
+        "mouseleave",
+        stopDrawing
+    );
+
+
+    // ============================================
+    // TOUCH
+    // ============================================
+
+    canvas.addEventListener(
+        "touchstart",
+        startDrawing,
+        { passive: false }
+    );
+
+    canvas.addEventListener(
+        "touchmove",
+        draw,
+        { passive: false }
+    );
+
+    canvas.addEventListener(
+        "touchend",
+        stopDrawing,
+        { passive: false }
+    );
+
+
+    // ============================================
+    // CLEAR / RETRY
+    // ============================================
+
+    window.clearSignature = function () {
+
+        ctx.fillStyle = "#181818";
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        signatureInput.value = "";
+
+        drawing = false;
+    };
+
+
+    // ============================================
+    // CHECK WHETHER CANVAS HAS WHITE INK
+    // ============================================
+
+    function hasInk() {
+
+        const imageData = ctx.getImageData(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        ).data;
+
+        for (
+            let i = 0;
+            i < imageData.length;
+            i += 4
+        ) {
+
+            const r = imageData[i];
+            const g = imageData[i + 1];
+            const b = imageData[i + 2];
+
+            // WHITE SIGNATURE PIXEL
+            if (
+                r > 200 &&
+                g > 200 &&
+                b > 200
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+    // ============================================
+    // BEFORE SUBMIT
+    // ============================================
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            if (!hasInk()) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please draw your signature before continuing."
+                );
+
+                return;
+            }
+
+            signatureInput.value =
+                canvas.toDataURL("image/png");
+
+            console.log(
+                "NEW SIGNATURE LENGTH:",
+                signatureInput.value.length
+            );
+        }
+    );
+
+});
+</script>
+
+{% endblock %}

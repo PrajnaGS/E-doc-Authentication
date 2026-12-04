@@ -1,0 +1,230 @@
+/* =========================================================
+   E-DOC APPROVED FILES PAGE
+   PAGE-SPECIFIC THEME
+   ========================================================= */
+
+body.approved-files-page,
+body.approved-files-page * {
+    box-sizing: border-box;
+}
+
+body.approved-files-page {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+    background: #eef4fb;
+    color: #173f6b;
+}
+
+
+/* =========================================================
+   PAGE TITLE
+   ========================================================= */
+
+.approved-files-page h2{
+    width: min(1100px, calc(100% - 40px));
+
+    margin: 42px auto 25px;
+
+    color: #0b447f;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    letter-spacing: 0;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.approved-files-page table {
+    width: min(1100px, calc(100% - 40px));
+
+    margin: 0 auto;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 14px;
+
+    box-shadow:
+        0 7px 24px rgba(20, 70, 120, 0.09);
+}
+
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.approved-files-page thead {
+    background: #0b4f9c;
+}
+
+
+.approved-files-page th {
+    padding: 16px 20px;
+
+    background: #0b4f9c;
+    color: #ffffff;
+
+    border: none;
+
+    text-align: left;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   TABLE DATA
+   ========================================================= */
+
+.approved-files-page td {
+    padding: 17px 20px;
+
+    background: #ffffff;
+    color: #234d79;
+
+    border-bottom: 1px solid #e5edf6;
+
+    font-size: 15px;
+}
+
+
+.approved-files-page tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* TABLE ROW HOVER */
+
+.approved-files-page tbody tr {
+    transition: background 0.2s ease;
+}
+
+
+.approved-files-page tbody tr:hover td {
+    background: #f6faff;
+}
+
+
+/* APPLICATION NUMBER */
+
+.approved-files-page td:first-child {
+    color: #1769c2;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.approved-files-page button,
+.approved-files-page .back-btn,
+.approved-files-page a.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 105px;
+    min-height: 42px;
+
+    margin-top: 24px;
+
+    padding: 10px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.approved-files-page button:hover,
+.approved-files-page .back-btn:hover,
+.approved-files-page a.back-btn:hover {
+    background: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 12px rgba(23, 105, 194, 0.20);
+}
+
+
+/* =========================================================
+   BACK BUTTON POSITION
+   ========================================================= */
+
+.approved-files-page .approved-back-area {
+    width: min(1100px, calc(100% - 40px));
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .approved-files-page h2{
+        width: calc(100% - 24px);
+
+        margin-top: 28px;
+
+        font-size: 27px;
+    }
+
+
+    .approved-files-page table {
+        width: calc(100% - 24px);
+
+        display: block;
+
+        overflow-x: auto;
+    }
+
+
+    .approved-files-page th,
+    .approved-files-page td {
+        min-width: 150px;
+
+        padding: 14px 15px;
+
+        font-size: 14px;
+    }
+
+
+    .approved-files-page .approved-back-area {
+        width: calc(100% - 24px);
+    }
+
+}

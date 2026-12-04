@@ -1,0 +1,888 @@
+/* =========================================================
+   E-DOC USER DASHBOARD
+   USER SIDE ONLY
+   ========================================================= */
+
+
+body.user-dashboard-page,
+body.user-dashboard-page * {
+    box-sizing: border-box;
+}
+
+
+body.user-dashboard-page {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #eef4fb;
+
+    color: #173f6b;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.user-dashboard-page .user-top-header {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-top: 5px solid #0b4f9c;
+    border-bottom: 1px solid #d5e2f1;
+}
+
+
+.user-dashboard-page .user-header-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 105px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.user-dashboard-page .user-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+.user-dashboard-page .user-logo {
+    width: 72px;
+    height: 72px;
+
+    display: block;
+
+    object-fit: contain;
+
+    padding: 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #d4e2f0;
+    border-radius: 13px;
+
+    box-shadow:
+        0 3px 12px rgba(20, 70, 120, 0.12);
+}
+
+
+.user-dashboard-page .user-brand-text h1 {
+    margin: 0;
+
+    color: #0753a2;
+
+    font-size: 29px;
+    font-weight: 800;
+
+    line-height: 1.1;
+}
+
+
+.user-dashboard-page .user-brand-text p {
+    margin: 6px 0 0;
+
+    color: #527497;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   USER PORTAL LABEL
+   ========================================================= */
+
+.user-dashboard-page .user-portal-label {
+    padding: 10px 17px;
+
+    background: #eef6ff;
+    color: #0753a2;
+
+    border: 1px solid #c7ddf3;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   BLUE STRIP
+   ========================================================= */
+
+.user-dashboard-page .user-blue-strip {
+    width: 100%;
+
+    background: #0b4f9c;
+
+    color: #ffffff;
+}
+
+
+.user-dashboard-page .user-blue-strip-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 44px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.user-dashboard-page .user-dashboard-main {
+    width: min(1050px, calc(100% - 40px));
+
+    margin: 40px auto 60px;
+}
+
+
+/* =========================================================
+   DASHBOARD HEADING
+   ========================================================= */
+
+.user-dashboard-page .user-dashboard-heading {
+    margin-bottom: 26px;
+}
+
+
+.user-dashboard-page .user-dashboard-heading h2 {
+    margin: 0;
+
+    color: #0b447f;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+
+.user-dashboard-page .user-dashboard-heading p {
+    margin: 9px 0 0;
+
+    color: #6683a5;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   WELCOME CARD
+   ========================================================= */
+
+.user-dashboard-page .user-welcome-card {
+    margin-bottom: 25px;
+
+    padding: 20px 23px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+
+    border-radius: 13px;
+
+    box-shadow:
+        0 5px 18px rgba(20, 70, 120, 0.06);
+}
+
+
+.user-dashboard-page .user-welcome-icon {
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf6ff;
+
+    border-radius: 11px;
+
+    font-size: 22px;
+}
+
+
+.user-dashboard-page .user-welcome-card h3 {
+    margin: 0 0 5px;
+
+    color: #0b447f;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+
+.user-dashboard-page .user-welcome-card p {
+    margin: 0;
+
+    color: #6683a5;
+
+    font-size: 14px;
+}
+
+
+.user-dashboard-page .user-welcome-card strong {
+    color: #1769c2;
+}
+
+
+/* =========================================================
+   CARD GRID
+   ========================================================= */
+
+.user-dashboard-page .user-stat-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.user-dashboard-page .user-stat-card {
+    min-width: 0;
+    min-height: 255px;
+
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 15px;
+
+    box-shadow:
+        0 7px 22px rgba(20, 70, 120, 0.08);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.user-dashboard-page .user-stat-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 11px 28px rgba(20, 70, 120, 0.12);
+}
+
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+
+.user-dashboard-page .user-card-icon {
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf6ff;
+    color: #1769c2;
+
+    border: 1px solid #d8e8f8;
+    border-radius: 12px;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+.user-dashboard-page .pending-icon {
+    background: #fff8e8;
+
+    color: #b47a00;
+
+    border-color: #f4e2ae;
+}
+
+
+.user-dashboard-page .approved-icon {
+    background: #e9f8ef;
+
+    color: #16804b;
+
+    border-color: #ccebd9;
+}
+
+
+.user-dashboard-page .denied-icon {
+    background: #fff0f1;
+
+    color: #cf3545;
+
+    border-color: #f3d2d6;
+}
+
+
+/* =========================================================
+   CARD TEXT
+   ========================================================= */
+
+.user-dashboard-page .user-card-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+}
+
+
+.user-dashboard-page .user-card-label {
+    margin: 0 0 10px;
+
+    color: #0b447f;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.user-dashboard-page .user-card-number {
+    margin-bottom: 15px;
+
+    color: #1769c2;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+.user-dashboard-page .pending-number {
+    color: #b47a00;
+}
+
+
+.user-dashboard-page .approved-number {
+    color: #16804b;
+}
+
+
+.user-dashboard-page .denied-number {
+    color: #cf3545;
+}
+
+
+.user-dashboard-page .user-card-description {
+    margin: auto 0 0;
+
+    color: #6683a5;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   SECURITY BOX
+   ========================================================= */
+
+.user-dashboard-page .user-security-box {
+    margin-top: 26px;
+
+    padding: 21px 24px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-left: 5px solid #1769c2;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 18px rgba(20, 70, 120, 0.06);
+}
+
+
+.user-dashboard-page .user-security-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf6ff;
+
+    border-radius: 10px;
+
+    font-size: 22px;
+}
+
+
+.user-dashboard-page .user-security-box h3 {
+    margin: 0 0 5px;
+
+    color: #0b447f;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.user-dashboard-page .user-security-box p {
+    margin: 0;
+
+    color: #6683a5;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.user-dashboard-page .user-footer {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-top: 1px solid #d5e2f1;
+}
+
+
+.user-dashboard-page .user-footer-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 75px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #6683a5;
+
+    font-size: 13px;
+}
+
+
+.user-dashboard-page .user-footer-inner strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #0b447f;
+}
+
+
+.user-dashboard-page .user-footer-inner div span {
+    display: block;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+    .user-dashboard-page .user-stat-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .user-dashboard-page .user-header-inner {
+        width: calc(100% - 24px);
+
+        padding: 15px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    .user-dashboard-page .user-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+
+    .user-dashboard-page .user-brand-text h1 {
+        font-size: 24px;
+    }
+
+
+    .user-dashboard-page .user-brand-text p {
+        font-size: 13px;
+    }
+
+
+    .user-dashboard-page .user-blue-strip-inner {
+        width: calc(100% - 24px);
+
+        padding: 9px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 4px;
+    }
+
+
+    .user-dashboard-page .user-dashboard-main {
+        width: calc(100% - 24px);
+
+        margin: 27px auto 40px;
+    }
+
+
+    .user-dashboard-page .user-dashboard-heading h2 {
+        font-size: 29px;
+    }
+
+
+    .user-dashboard-page .user-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .user-dashboard-page .user-stat-card {
+        min-height: 220px;
+    }
+
+
+    .user-dashboard-page .user-footer-inner {
+        width: calc(100% - 24px);
+
+        padding: 18px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+.verify-btn {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 11px 18px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.verify-btn:hover {
+    background: #0b4f9c;
+    border-color: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 10px rgba(23, 105, 194, 0.20);
+}
+
+.verify-btn:active {
+    transform: translateY(0);
+}
+/* =========================================================
+   USER TRANSFER SERVICES
+   ========================================================= */
+
+.user-dashboard-page .transfer-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+
+.user-dashboard-page .transfer-service-card {
+    min-height: 330px;
+
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 16px;
+
+    box-shadow:
+        0 7px 24px rgba(20, 70, 120, 0.09);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.user-dashboard-page .transfer-service-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(20, 70, 120, 0.14);
+}
+
+
+.user-dashboard-page .transfer-service-icon {
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf6ff;
+
+    border: 1px solid #d5e7fa;
+    border-radius: 14px;
+
+    font-size: 30px;
+}
+
+
+.user-dashboard-page .property-transfer-icon {
+    background: #eef8f2;
+    border-color: #d0eadb;
+}
+
+
+.user-dashboard-page .transfer-service-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+
+.user-dashboard-page .transfer-service-content h3 {
+    margin: 0 0 10px;
+
+    color: #0b447f;
+
+    font-size: 24px;
+    font-weight: 800;
+}
+
+
+.user-dashboard-page .transfer-service-content p {
+    margin: 0 0 25px;
+
+    color: #6683a5;
+
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+
+.user-dashboard-page .transfer-service-btn {
+    width: 100%;
+    min-height: 47px;
+
+    margin-top: auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.user-dashboard-page .transfer-service-btn:hover {
+    background: #0b4f9c;
+    border-color: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 12px rgba(23, 105, 194, 0.20);
+}
+
+
+@media (max-width: 750px) {
+
+    .user-dashboard-page .transfer-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================================
+   USER HISTORY ACTION
+   ========================================================= */
+
+.user-dashboard-page .user-history-action {
+    margin: 22px 0 28px;
+}
+
+
+.user-dashboard-page .user-history-btn {
+    min-height: 52px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 13px;
+
+    padding: 12px 19px;
+
+    background: #ffffff;
+    color: #1769c2;
+
+    border: 1px solid #b9d0e7;
+    border-radius: 9px;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 4px 12px rgba(20, 70, 120, 0.07);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.user-dashboard-page .user-history-btn:hover {
+    background: #edf6ff;
+    border-color: #1769c2;
+
+    transform: translateY(-1px);
+}
+
+
+.user-dashboard-page .history-notification-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    background: #dc3545;
+    color: #ffffff;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 800;
+}

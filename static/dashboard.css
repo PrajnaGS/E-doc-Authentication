@@ -1,0 +1,576 @@
+/* =========================================================
+   E-DOC DEPARTMENT DASHBOARD
+   STANDARD DASHBOARD
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.dashboard-page {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f7fc;
+    color: #0b3768;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   TOP HEADER
+========================================================= */
+
+.dashboard-page .top-header {
+    width: 100%;
+    background: linear-gradient(135deg, #1559b5, #2878cf);
+    color: white;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-page .header-main {
+    min-height: 118px;
+    padding: 20px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dashboard-page .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dashboard-page .header-logo {
+    width: 78px;
+    height: 78px;
+
+    background: white;
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-page .logo-document {
+    width: 45px;
+    height: 54px;
+
+    position: relative;
+
+    background: #0d47a1;
+    color: white;
+
+    border-radius: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    box-shadow: 0 5px 12px rgba(13, 71, 161, 0.3);
+}
+
+.dashboard-page .logo-document::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 15px;
+    height: 15px;
+
+    background: white;
+
+    clip-path: polygon(
+        0 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.dashboard-page .logo-document::before {
+    content: "══";
+
+    position: absolute;
+
+    bottom: 7px;
+    left: 9px;
+
+    color: white;
+
+    font-size: 9px;
+    line-height: 8px;
+}
+
+.dashboard-page .header-title h1 {
+    margin: 0 0 4px 0;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    color: white;
+}
+
+.dashboard-page .header-title p {
+    margin: 0;
+
+    font-size: 16px;
+    color: white;
+    opacity: 0.95;
+}
+
+.dashboard-page .department-portal-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 225px;
+    height: 55px;
+
+    padding: 13px 24px;
+
+    background: transparent;
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.dashboard-page .department-portal-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================================================
+   BLUE NAVIGATION
+========================================================= */
+
+.dashboard-page .top-nav {
+    height: 40px;
+
+    background: #145bb9;
+
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: white;
+}
+
+.dashboard-page .top-nav span {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   DASHBOARD CONTAINER
+========================================================= */
+
+.dashboard-page .dashboard-container {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 48px 24px 60px;
+}
+
+
+/* =========================================================
+   DASHBOARD HEADER
+========================================================= */
+
+.dashboard-page .dashboard-header {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 42px;
+}
+
+.dashboard-page .dashboard-heading h1 {
+    margin: 0 0 12px 0;
+
+    color: #0b3768;
+
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.dashboard-page .dashboard-heading p {
+    margin: 0;
+
+    color: #5d7da3;
+
+    font-size: 18px;
+}
+
+.dashboard-page .logout-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 130px;
+    height: 55px;
+
+    padding: 10px 20px;
+
+    background: white;
+    color: #123d6b;
+
+    border: 1px solid #c8d7e8;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.dashboard-page .logout-btn:hover {
+    background: #f5f9ff;
+}
+
+
+/* =========================================================
+   CARDS GRID
+========================================================= */
+
+.dashboard-page .dashboard-cards {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 26px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   STANDARD CARD
+========================================================= */
+
+.dashboard-page .dashboard-card {
+    background: white;
+
+    border: 1px solid #d5e1ef;
+    border-radius: 16px;
+
+    min-height: 308px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 12px 28px rgba(24, 67, 112, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.2s ease;
+}
+
+.dashboard-page .dashboard-card:hover {
+    box-shadow:
+        0 16px 32px rgba(24, 67, 112, 0.12);
+}
+
+
+/* =========================================================
+   ICONS
+========================================================= */
+
+.dashboard-page .card-icon {
+    width: 74px;
+    height: 74px;
+
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+
+    margin-bottom: 20px;
+}
+
+.dashboard-page .request-icon {
+    background: #eaf2ff;
+    color: #1761c5;
+}
+
+.dashboard-page .approved-icon {
+    background: #e9f8f0;
+    color: #159447;
+}
+
+.dashboard-page .denied-icon {
+    background: #fff0f0;
+    color: #dc2b2b;
+}
+
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
+.dashboard-page .dashboard-card h2 {
+    margin: 0 0 10px 0;
+
+    color: #0b3768;
+
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.dashboard-page .dashboard-card p {
+    margin: 0 0 22px 0;
+
+    color: #5d7da3;
+
+    font-size: 18px;
+    line-height: 1.5;
+
+    max-width: 300px;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.dashboard-page .card-number {
+    color: #0d47a1;
+
+    font-size: 52px;
+    font-weight: 800;
+
+    line-height: 1;
+
+    margin-top: auto;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.dashboard-page .card-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 182px;
+    height: 60px;
+
+    background: #1964c5;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.dashboard-page .card-btn:hover {
+    background: #1455a8;
+}
+
+
+/* =========================================================
+   DENIED CARD
+========================================================= */
+
+.dashboard-page .dashboard-card.denied-card {
+    grid-column: 1 / 3;
+
+    width: calc((100% - 26px) / 2);
+
+    justify-self: center;
+
+    min-height: 308px;
+}
+
+
+/* =========================================================
+   SECURITY BOX
+========================================================= */
+
+.dashboard-page .security-box {
+    margin-top: 34px;
+
+    background: white;
+
+    border: 1px solid #d5e1ef;
+    border-radius: 12px;
+
+    padding: 22px 26px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    box-shadow:
+        0 8px 22px rgba(24, 67, 112, 0.06);
+}
+
+.dashboard-page .security-icon {
+    font-size: 24px;
+}
+
+.dashboard-page .security-box h3 {
+    margin: 0 0 6px 0;
+
+    color: #123d6b;
+
+    font-size: 17px;
+}
+
+.dashboard-page .security-box p {
+    margin: 0;
+
+    color: #5d7da3;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.dashboard-page .footer {
+    width: 100%;
+
+    background: #0b3768;
+
+    color: white;
+
+    padding: 24px;
+
+    margin-top: 30px;
+}
+
+.dashboard-page .footer-content {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-page .footer strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.dashboard-page .footer span {
+    opacity: 0.85;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .dashboard-page .header-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .dashboard-page .department-portal-btn {
+        width: 100%;
+    }
+
+    .dashboard-page .dashboard-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .dashboard-page .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .dashboard-card.denied-card {
+        grid-column: auto;
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    .dashboard-page .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .dashboard-page .dashboard-container {
+        padding: 30px 16px 45px;
+    }
+
+    .dashboard-page .header-main {
+        padding: 16px;
+    }
+
+    .dashboard-page .header-title h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-page .dashboard-heading h1 {
+        font-size: 32px;
+    }
+
+    .dashboard-page .dashboard-card {
+        padding: 24px;
+    }
+
+    .dashboard-page .card-btn {
+        width: 100%;
+    }
+}

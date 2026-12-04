@@ -1,0 +1,721 @@
+/* =========================================================
+   E-DOC DEPARTMENT LOGIN
+   PAGE-SPECIFIC BLUE / WHITE THEME
+   DOES NOT AFFECT OTHER PAGES
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+body.department-login-page,
+body.department-login-page * {
+    box-sizing: border-box;
+}
+
+body.department-login-page {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #eef4fb;
+    color: #173f6b;
+}
+
+
+/* =========================================================
+   TOP HEADER
+   ========================================================= */
+
+.department-login-page .login-top-header {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-top: 5px solid #0b4f9c;
+    border-bottom: 1px solid #d5e2f1;
+}
+
+
+/* HEADER CONTENT */
+
+.department-login-page .login-top-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 105px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.department-login-page .login-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+/* NEW E-DOC LOGO */
+
+.department-login-page .login-page-logo {
+    width: 72px;
+    height: 72px;
+
+    display: block;
+
+    object-fit: contain;
+
+    padding: 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #d4e2f0;
+    border-radius: 13px;
+
+    box-shadow:
+        0 3px 12px rgba(20, 70, 120, 0.13);
+}
+
+
+/* BRAND TITLE */
+
+.department-login-page .login-brand-text h1 {
+    margin: 0;
+
+    color: #0753a2;
+
+    font-size: 29px;
+    font-weight: 800;
+
+    line-height: 1.1;
+}
+
+
+/* BRAND SUBTITLE */
+
+.department-login-page .login-brand-text p {
+    margin: 6px 0 0;
+
+    color: #527497;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   DEPARTMENT PORTAL LABEL
+   ========================================================= */
+
+.department-login-page .login-portal-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 17px;
+
+    background: #eef6ff;
+    color: #0753a2;
+
+    border: 1px solid #c7ddf3;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BLUE HEADER STRIP
+   ========================================================= */
+
+.department-login-page .login-blue-strip {
+    width: 100%;
+
+    background: #0b4f9c;
+    color: #ffffff;
+
+    box-shadow:
+        0 3px 9px rgba(12, 71, 130, 0.12);
+}
+
+
+.department-login-page .login-blue-strip-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 44px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MAIN LOGIN AREA
+   ========================================================= */
+
+.department-login-page .department-login-main {
+    width: min(760px, calc(100% - 40px));
+
+    margin: 42px auto 60px;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+.department-login-page .login-page-heading {
+    margin-bottom: 26px;
+
+    text-align: center;
+}
+
+
+.department-login-page .login-page-heading h2 {
+    margin: 0;
+
+    color: #0b447f;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+
+.department-login-page .login-page-heading p {
+    margin: 8px 0 0;
+
+    color: #6683a5;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.department-login-page .department-login-card {
+    width: 100%;
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 30px rgba(20, 70, 120, 0.11);
+}
+
+
+/* =========================================================
+   LOGIN CARD HEADER
+   ========================================================= */
+
+.department-login-page .department-login-card-header {
+    padding: 25px 28px;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #0b4f9c,
+        #1769c2
+    );
+
+    color: #ffffff;
+}
+
+
+/* LOCK ICON */
+
+.department-login-page .department-login-card-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 11px;
+
+    font-size: 21px;
+}
+
+
+/* CARD TITLE */
+
+.department-login-page
+.department-login-card-header h3 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+
+/* CARD DESCRIPTION */
+
+.department-login-page
+.department-login-card-header p {
+    margin: 6px 0 0;
+
+    color: #eaf3ff;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.department-login-page .department-login-form {
+    padding: 28px 30px 24px;
+
+    background: #ffffff;
+}
+
+
+/* FORM GROUP */
+
+.department-login-page .department-form-group {
+    margin-bottom: 19px;
+}
+
+
+/* LABEL */
+
+.department-login-page .department-form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #234d79;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUT BOXES
+   ========================================================= */
+
+.department-login-page .department-form-control {
+    display: block;
+
+    width: 100%;
+    min-height: 47px;
+
+    padding: 11px 14px;
+
+    background: #ffffff;
+    color: #173f6b;
+
+    border: 1px solid #c8d8e9;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* PLACEHOLDER */
+
+.department-login-page
+.department-form-control::placeholder {
+    color: #8ca0b6;
+}
+
+
+/* INPUT FOCUS */
+
+.department-login-page
+.department-form-control:focus {
+    background: #ffffff;
+
+    border-color: #1769c2;
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 194, 0.12);
+}
+
+
+/* =========================================================
+   SIGN IN BUTTON
+   ========================================================= */
+
+.department-login-page .department-login-btn {
+    width: 100%;
+
+    min-height: 47px;
+
+    margin-top: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.department-login-page
+.department-login-btn:hover {
+    background: #0b4f9c;
+
+    border-color: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 10px rgba(23, 105, 194, 0.20);
+}
+
+
+/* =========================================================
+   CREATE PASSWORD SECTION
+   ========================================================= */
+
+.department-login-page
+.department-create-password {
+    padding: 18px 28px 22px;
+
+    background: #f7fbff;
+
+    border-top: 1px solid #e0e9f3;
+
+    text-align: center;
+
+    color: #6683a5;
+
+    font-size: 14px;
+}
+
+
+.department-login-page
+.department-create-password a {
+    margin-left: 5px;
+
+    color: #1769c2;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.department-login-page
+.department-create-password a:hover {
+    color: #0b4f9c;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   SECURITY NOTICE
+   ========================================================= */
+
+.department-login-page .login-security-box {
+    width: 100%;
+    max-width: 520px;
+
+    margin: 24px auto 0;
+
+    padding: 20px 22px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-left: 5px solid #1769c2;
+
+    border-radius: 11px;
+
+    box-shadow:
+        0 5px 18px rgba(20, 70, 120, 0.06);
+}
+
+
+/* SECURITY ICON */
+
+.department-login-page .login-security-icon {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf6ff;
+
+    border: 1px solid #d8e8f8;
+    border-radius: 10px;
+
+    font-size: 21px;
+}
+
+
+/* SECURITY TITLE */
+
+.department-login-page
+.login-security-box h3 {
+    margin: 0 0 5px;
+
+    color: #0b447f;
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+
+/* SECURITY TEXT */
+
+.department-login-page
+.login-security-box p {
+    margin: 0;
+
+    color: #6683a5;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.department-login-page .login-footer {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-top: 1px solid #d5e2f1;
+}
+
+
+.department-login-page .login-footer-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 75px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #6683a5;
+
+    font-size: 13px;
+}
+
+
+.department-login-page
+.login-footer-inner strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #0b447f;
+
+    font-weight: 700;
+}
+
+
+.department-login-page
+.login-footer-inner div > span {
+    display: block;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .department-login-page .login-top-inner {
+        width: calc(100% - 24px);
+
+
+        padding: 15px 0;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    .department-login-page .login-page-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+
+    .department-login-page
+    .login-brand-text h1 {
+        font-size: 23px;
+    }
+
+
+    .department-login-page
+    .login-brand-text p {
+        font-size: 13px;
+    }
+
+
+    .department-login-page
+    .login-blue-strip-inner {
+        width: calc(100% - 24px);
+
+
+        padding: 9px 0;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 4px;
+    }
+
+
+    .department-login-page
+    .department-login-main {
+        width: calc(100% - 24px);
+
+        margin: 26px auto 40px;
+    }
+
+
+    .department-login-page
+    .login-page-heading h2 {
+        font-size: 27px;
+    }
+
+
+    .department-login-page
+    .department-login-card-header {
+        padding: 22px;
+    }
+
+
+    .department-login-page
+    .department-login-form {
+        padding: 24px 22px;
+    }
+
+
+    .department-login-page
+    .department-create-password {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+
+    .department-login-page
+    .login-security-box {
+        align-items: flex-start;
+    }
+
+
+    .department-login-page
+    .login-footer-inner {
+        width: calc(100% - 24px);
+
+
+        padding: 18px 0;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}

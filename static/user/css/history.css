@@ -1,0 +1,343 @@
+/* =========================================================
+   E-DOC USER HISTORY PAGE
+   ONLY AFFECTS HISTORY PAGE
+   ========================================================= */
+
+.user-history-page .user-history-main {
+    width: min(1180px, calc(100% - 40px));
+    margin: 40px auto 60px;
+}
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.user-history-page .history-heading-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 28px;
+}
+
+
+.user-history-page .history-heading-row h2 {
+    margin: 0;
+
+    color: #0b447f;
+
+    font-size: 34px;
+    font-weight: 800;
+}
+
+
+.user-history-page .history-heading-row p {
+    margin: 8px 0 0;
+
+    color: #6683a5;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.user-history-page .history-back-btn {
+    min-height: 43px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 17px;
+
+    background: #ffffff;
+    color: #1769c2;
+
+    border: 1px solid #b9d0e7;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.user-history-page .history-back-btn:hover {
+    background: #edf6ff;
+    border-color: #1769c2;
+}
+
+
+/* =========================================================
+   HISTORY TABLE CARD
+   ========================================================= */
+
+.user-history-page .history-table-card {
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 14px;
+
+    box-shadow:
+        0 7px 24px rgba(20, 70, 120, 0.08);
+}
+
+
+.user-history-page .history-table-scroll {
+    overflow-x: auto;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.user-history-page .history-table {
+    width: 100%;
+    min-width: 950px;
+
+    border-collapse: collapse;
+}
+
+
+.user-history-page .history-table th {
+    padding: 15px 18px;
+
+    background: #0b4f9c;
+    color: #ffffff;
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.user-history-page .history-table td {
+    padding: 18px;
+
+    background: #ffffff;
+    color: #234d79;
+
+    border-bottom: 1px solid #e3ecf5;
+
+    font-size: 14px;
+
+    vertical-align: top;
+}
+
+
+.user-history-page
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+.user-history-page
+.history-table tbody tr:hover td {
+    background: #f8fbff;
+}
+
+
+/* =========================================================
+   APPLICATION + SERVICE
+   ========================================================= */
+
+.user-history-page .history-app-number {
+    color: #1769c2;
+
+    font-weight: 800;
+}
+
+
+.user-history-page .history-service {
+    color: #234d79;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.user-history-page .history-status {
+    display: inline-flex;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+.user-history-page .status-pending {
+    background: #fff5d9;
+    color: #946300;
+}
+
+
+.user-history-page .status-approved {
+    background: #e8f7ef;
+    color: #16804b;
+}
+
+
+.user-history-page .status-denied {
+    background: #fff0f1;
+    color: #c83240;
+}
+
+
+/* =========================================================
+   DEPARTMENT RESPONSE
+   ========================================================= */
+
+.user-history-page .history-response-cell {
+    min-width: 290px;
+}
+
+
+.user-history-page .new-response-badge {
+    display: inline-flex;
+
+    margin-bottom: 8px;
+
+    padding: 4px 9px;
+
+    background: #dc3545;
+    color: #ffffff;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.4px;
+}
+
+
+.user-history-page .history-response-text {
+    margin: 0;
+
+    color: #234d79;
+
+    line-height: 1.55;
+}
+
+
+.user-history-page .response-time {
+    display: block;
+
+    margin-top: 8px;
+
+    color: #7b91a9;
+
+    font-size: 11px;
+}
+
+
+.user-history-page .waiting-response {
+    color: #7b8fa6;
+
+    font-style: italic;
+}
+
+
+/* =========================================================
+   EMPTY HISTORY
+   ========================================================= */
+
+.user-history-page .history-empty {
+    padding: 55px 25px;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 14px;
+
+    text-align: center;
+
+    box-shadow:
+        0 7px 24px rgba(20, 70, 120, 0.07);
+}
+
+
+.user-history-page .history-empty-icon {
+    margin-bottom: 14px;
+
+    font-size: 42px;
+}
+
+
+.user-history-page .history-empty h3 {
+    margin: 0;
+
+    color: #0b447f;
+
+    font-size: 22px;
+}
+
+
+.user-history-page .history-empty p {
+    margin: 9px 0 22px;
+
+    color: #6683a5;
+}
+
+
+.user-history-page .history-start-btn {
+    display: inline-flex;
+
+    padding: 11px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+.user-history-page .history-start-btn:hover {
+    background: #0b4f9c;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .user-history-page .user-history-main {
+        width: calc(100% - 24px);
+
+        margin: 28px auto 40px;
+    }
+
+
+    .user-history-page .history-heading-row {
+        flex-direction: column;
+    }
+
+
+    .user-history-page .history-heading-row h2 {
+        font-size: 27px;
+    }
+
+}

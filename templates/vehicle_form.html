@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title">Vehicle Ownership Transfer</h2>
+
+<p class="page-subtitle">
+    Fill all required information to request vehicle ownership transfer.
+</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <!-- OWNER DETAILS -->
+    <div class="form-section">
+
+        <h3>Owner Information</h3>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Current Owner Name</label>
+                <input type="text" name="owner_name" placeholder="Current Owner Name" required>
+            </div>
+
+            <div>
+                <label>Mobile Number</label>
+                <input type="text" name="owner_mobile" placeholder="Mobile Number" required>
+            </div>
+
+            <div>
+                <label>Email Address</label>
+                <input type="email" name="owner_email" placeholder="Email Address" required>
+            </div>
+
+            <div>
+                <label>Residential Address</label>
+                <input type="text" name="owner_address" placeholder="Residential Address" required>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VEHICLE DETAILS -->
+
+    <div class="form-section">
+
+        <h3>Vehicle Details</h3>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Registration Number</label>
+                <input type="text" name="reg_number" placeholder="KA-01-AB-1234" required>
+            </div>
+
+            <div>
+                <label>Vehicle Brand</label>
+                <input type="text" name="brand" placeholder="Toyota / Honda" required>
+            </div>
+
+            <div>
+                <label>Vehicle Model</label>
+                <input type="text" name="model" placeholder="Model" required>
+            </div>
+
+            <div>
+                <label>Manufacturing Year</label>
+                <input type="number" name="year" placeholder="2022" required>
+            </div>
+
+            <div>
+                <label>Vehicle Colour</label>
+                <input type="text" name="colour" placeholder="White" required>
+            </div>
+
+            <div>
+                <label>Engine Number</label>
+                <input type="text" name="engine_number" placeholder="Engine Number" required>
+            </div>
+
+            <div>
+                <label>Chassis Number</label>
+                <input type="text" name="chassis_number" placeholder="Chassis Number" required>
+            </div>
+
+            <div>
+                <label>Insurance Policy Number</label>
+                <input type="text" name="insurance_number" placeholder="Insurance Number" required>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BUYER DETAILS -->
+
+    <div class="form-section">
+
+        <h3>Buyer Information</h3>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Buyer's Name</label>
+                <input type="text" name="buyer_name" placeholder="Buyer Name" required>
+            </div>
+
+            <div>
+                <label>Buyer's Mobile Number</label>
+                <input type="text" name="buyer_mobile" placeholder="Buyer Mobile Number" required>
+            </div>
+
+            <div>
+                <label>Buyer's Email</label>
+                <input type="email" name="buyer_email" placeholder="Buyer Email" required>
+            </div>
+
+            <div>
+                <label>Buyer's Address</label>
+                <input type="text" name="buyer_address" placeholder="Buyer Address" required>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VEHICLE CONDITION -->
+
+    <div class="form-section">
+
+        <h3>Vehicle Condition</h3>
+
+        <textarea
+            name="vehicle_condition"
+            rows="6"
+            placeholder="Describe the current condition of the vehicle, scratches, accidents, modifications, etc."
+            required
+        ></textarea>
+
+    </div>
+
+    <!-- DOCUMENT UPLOADS -->
+
+   <!-- DOCUMENT UPLOADS -->
+
+<div class="form-section">
+
+    <h3>Upload Required Documents</h3>
+
+    <div class="upload-grid">
+
+        <div class="upload-item">
+            <label>Vehicle Photo</label>
+            <input type="file" name="vehicle_photo" accept="image/*" required>
+        </div>
+
+        <div class="upload-item">
+            <label>RC Book</label>
+            <input type="file" name="rc_book" accept="image/*,.pdf" required>
+        </div>
+
+        <div class="upload-item">
+            <label>Insurance Certificate</label>
+            <input type="file" name="insurance" accept="image/*,.pdf" required>
+        </div>
+
+        <div class="upload-item">
+            <label>Pollution Certificate</label>
+            <input type="file" name="pollution_certificate" accept="image/*,.pdf" required>
+        </div>
+
+        <div class="upload-item">
+            <label>Owner Aadhaar</label>
+            <input type="file" name="owner_aadhaar" accept="image/*,.pdf" required>
+        </div>
+
+        <div class="upload-item">
+            <label>Buyer Aadhaar</label>
+            <input type="file" name="buyer_aadhaar" accept="image/*,.pdf" required>
+        </div>
+
+    </div>
+
+</div>
+
+    <button type="submit" class="primary">
+        Continue
+    </button>
+
+</form>
+
+{% endblock %}

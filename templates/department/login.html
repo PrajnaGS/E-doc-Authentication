@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Department Authentication - E-DOC</title>
+
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='department/css/style.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='department/css/department_login.css') }}?v=1"
+>
+</head>
+
+<body class="department-login-page">
+
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header class="login-top-header">
+
+    <div class="login-top-inner">
+
+        <div class="login-brand">
+
+            <img
+                src="{{ url_for('static', filename='department/images/edoc-new.png') }}"
+                alt="E-DOC"
+                class="login-page-logo"
+            >
+
+            <div class="login-brand-text">
+
+                <h1>
+                    E-DOC
+                </h1>
+
+                <p>
+                    Secure Digital Document Transfer Portal
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="login-portal-label">
+            DEPARTMENT PORTAL
+        </div>
+
+    </div>
+
+
+    <div class="login-blue-strip">
+
+        <div class="login-blue-strip-inner">
+
+            <span>
+                Government Digital Document Services
+            </span>
+
+            <span>
+                Secure • Verified • Digital
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     LOGIN PAGE
+     ========================================================= -->
+
+<main class="department-login-main">
+
+
+    <div class="login-page-heading">
+
+        <h2>
+            Department Authentication
+        </h2>
+
+        <p>
+            Authorized Officer Login
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         LOGIN CARD
+         ===================================================== -->
+
+    <section class="department-login-card">
+
+
+        <div class="department-login-card-header">
+
+            <div class="department-login-card-icon">
+                🔐
+            </div>
+
+            <div>
+
+                <h3>
+                    Secure Department Access
+                </h3>
+
+                <p>
+                    Sign in using your authorized department credentials
+                    to review and process digital document transfer requests.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('department_login') }}"
+            class="department-login-form"
+        >
+
+
+            <!-- OFFICER NAME -->
+
+            <div class="department-form-group">
+
+                <label for="name">
+                    Officer Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="department-form-control"
+                    placeholder="Enter Officer Name"
+                    value="{{ request.form.get('name', '') }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DEPARTMENT ID -->
+
+            <div class="department-form-group">
+
+                <label for="dept_id">
+                    Department ID
+                </label>
+
+                <input
+                    type="text"
+                    id="dept_id"
+                    name="dept_id"
+                    class="department-form-control"
+                    placeholder="Enter Department ID"
+                    value="{{ request.form.get('dept_id', '') }}"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="department-form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="department-form-control"
+                    placeholder="Enter Password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                class="department-login-btn"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+
+        <div class="department-create-password">
+
+            <span>
+                First time accessing the portal?
+            </span>
+
+            <a href="{{ url_for('department_create_password') }}">
+                Create Password
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         SECURITY NOTICE
+         ===================================================== -->
+
+    <section class="login-security-box">
+
+        <div class="login-security-icon">
+            🛡️
+        </div>
+
+        <div>
+
+            <h3>
+                Authorized Access Only
+            </h3>
+
+            <p>
+                This portal is restricted to authorized department personnel.
+                All access may be recorded for security purposes.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="login-footer">
+
+    <div class="login-footer-inner">
+
+        <div>
+
+            <strong>
+                E-DOC Secure Portal
+            </strong>
+
+            <span>
+                Department Digital Services
+            </span>
+
+        </div>
+
+        <span>
+            © 2026 Digital Document Services
+        </span>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

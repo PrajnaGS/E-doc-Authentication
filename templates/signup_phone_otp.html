@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='user/css/otp.css') }}?v=1"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="bottom-text">
+
+    <br>
+
+    <p>
+        A verification OTP has been sent to
+        <strong>{{ email }}</strong>
+    </p>
+
+</div>
+
+
+<form method="POST">
+
+    <label for="otp">
+        Enter OTP
+    </label>
+
+    <input
+        type="text"
+        id="otp"
+        name="otp"
+        maxlength="6"
+        minlength="6"
+        pattern="[0-9]{6}"
+        inputmode="numeric"
+        placeholder="Enter 6-digit OTP"
+        required
+    >
+
+    <button
+        type="submit"
+        class="verify-btn"
+    >
+        Verify & Next
+    </button>
+
+</form>
+
+{% endblock %}

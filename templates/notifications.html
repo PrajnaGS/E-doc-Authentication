@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Notifications</h2>
+
+{% if messages %}
+
+<table class="history-table">
+
+<tr>
+    <th>Message</th>
+</tr>
+
+{% for msg in messages %}
+
+<tr>
+
+<td>
+
+{{ msg["message"] }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No notifications available.</p>
+
+{% endif %}
+
+<br>
+
+<a href="{{ url_for('dashboard') }}">
+
+<button class="primary">
+
+Back
+
+</button>
+
+</a>
+
+{% endblock %}

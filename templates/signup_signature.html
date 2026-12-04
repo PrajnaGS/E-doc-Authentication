@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="signup-container">
+
+    <h1>Digital Signature</h1>
+
+    <p>
+        Signature {{ step }} of 3
+    </p>
+
+    <form
+        method="POST"
+        action="{{ url_for('signup_signature', step=step) }}"
+        id="signatureForm"
+    >
+
+        <div class="signature-box">
+
+            <canvas id="sigCanvas"></canvas>
+
+            <div class="signature-hint">
+                Sign here
+            </div>
+
+        </div>
+
+        <input
+            type="hidden"
+            id="signature_data"
+            name="signature_data"
+        >
+
+        <div class="signature-buttons">
+
+            <button
+                type="button"
+                class="secondary"
+                onclick="clearSignature()"
+            >
+                Retry
+            </button>
+
+            <button
+                type="submit"
+                class="primary"
+            >
+
+                {% if step < 3 %}
+                    Next
+                {% else %}
+                    Finish
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("sigCanvas");
+    const form = document.getElementById("signatureForm");
+    const signatureInput =
+        document.getElementById("signature_data");
+
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#181818";
+ctx.fillRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+);
+
+ctx.strokeStyle = "#ffffff";
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+ctx.lineJoin = "round";
+
+    let drawing = false;
+    let hasSignature = false;
+
+
+    /* =====================================================
+       CANVAS SETUP
+       ===================================================== */
+
+    function setupCanvas() {
+
+        const rect = canvas.getBoundingClientRect();
+
+        canvas.width = Math.floor(rect.width);
+        canvas.height = 250;
+
+        /*
+         * IMPORTANT:
+         * Use the SAME background as sign_document.html
+         */
+
+        ctx.fillStyle = "#181818";
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        /*
+         * IMPORTANT:
+         * Use WHITE signature ink.
+         */
+
+        ctx.strokeStyle = "#ffffff";
+
+        ctx.lineWidth = 3;
+ctx.lineCap = "round";
+ctx.lineJoin = "round";
+
+ctx.fillStyle = "#181818";
+
+ctx.fillRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+);
+
+ctx.strokeStyle = "#ffffff";
+
+    }
+
+
+    setupCanvas();
+
+
+    /* =====================================================
+       GET MOUSE / TOUCH POSITION
+       ===================================================== */
+
+    function getPosition(event) {
+
+        const rect =
+            canvas.getBoundingClientRect();
+
+        let clientX;
+        let clientY;
+
+
+        if (
+            event.touches &&
+            event.touches.length > 0
+        ) {
+
+            clientX =
+                event.touches[0].clientX;
+
+            clientY =
+                event.touches[0].clientY;
+
+        }
+
+        else if (
+            event.changedTouches &&
+            event.changedTouches.length > 0
+        ) {
+
+            clientX =
+                event.changedTouches[0].clientX;
+
+            clientY =
+                event.changedTouches[0].clientY;
+
+        }
+
+        else {
+
+            clientX = event.clientX;
+            clientY = event.clientY;
+
+        }
+
+
+        return {
+
+            x: clientX - rect.left,
+
+            y: clientY - rect.top
+
+        };
+
+    }
+
+
+    /* =====================================================
+       START DRAWING
+       ===================================================== */
+
+    function startDrawing(event) {
+
+        event.preventDefault();
+
+        drawing = true;
+        hasSignature = true;
+
+        const position =
+            getPosition(event);
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            position.x,
+            position.y
+        );
+
+    }
+
+
+    /* =====================================================
+       DRAW
+       ===================================================== */
+
+    function draw(event) {
+
+        if (!drawing) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const position =
+            getPosition(event);
+
+        ctx.lineTo(
+            position.x,
+            position.y
+        );
+
+        ctx.stroke();
+
+    }
+
+
+    /* =====================================================
+       STOP DRAWING
+       ===================================================== */
+
+    function stopDrawing(event) {
+
+        if (!drawing) {
+            return;
+        }
+
+        event.preventDefault();
+
+        drawing = false;
+
+        ctx.closePath();
+
+    }
+
+
+    /* =====================================================
+       MOUSE EVENTS
+       ===================================================== */
+
+    canvas.addEventListener(
+        "mousedown",
+        startDrawing
+    );
+
+    canvas.addEventListener(
+        "mousemove",
+        draw
+    );
+
+    canvas.addEventListener(
+        "mouseup",
+        stopDrawing
+    );
+
+    canvas.addEventListener(
+        "mouseleave",
+        stopDrawing
+    );
+
+
+    /* =====================================================
+       TOUCH EVENTS
+       ===================================================== */
+
+    canvas.addEventListener(
+        "touchstart",
+        startDrawing,
+        { passive: false }
+    );
+
+    canvas.addEventListener(
+        "touchmove",
+        draw,
+        { passive: false }
+    );
+
+    canvas.addEventListener(
+        "touchend",
+        stopDrawing,
+        { passive: false }
+    );
+
+
+    /* =====================================================
+       CLEAR SIGNATURE
+       ===================================================== */
+
+    window.clearSignature = function () {
+
+    ctx.fillStyle = "#181818";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    signatureInput.value = "";
+
+    hasSignature = false;
+    drawing = false;
+};
+
+
+    /* =====================================================
+       FORM SUBMISSION
+       ===================================================== */
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+            if (!hasSignature) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please draw your signature before continuing."
+                );
+
+                return;
+
+            }
+
+
+            /*
+             * Convert the canvas to PNG.
+             */
+
+            const signatureData =
+                canvas.toDataURL("image/png");
+
+
+            /*
+             * Store it in the hidden field.
+             */
+
+            signatureInput.value =
+                signatureData;
+
+
+            console.log(
+                "SIGNATURE SAVED:",
+                signatureInput.value.length,
+                "characters"
+            );
+
+        }
+    );
+
+});
+
+</script>
+
+{% endblock %}

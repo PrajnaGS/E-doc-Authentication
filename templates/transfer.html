@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="transfer-page">
+
+    <div class="page-header">
+
+        <h1>Select Document Type</h1>
+
+        <p>
+            Choose the type of document transfer you want to start.
+        </p>
+
+    </div>
+
+
+    <div class="transfer-options">
+
+
+        <!-- VEHICLE TRANSFER -->
+
+        <div class="transfer-option-card">
+
+            <div class="transfer-option-icon">
+                🚗
+            </div>
+
+            <h2>
+                Vehicle Transfer
+            </h2>
+
+            <p>
+                Transfer vehicle ownership securely
+                using the required vehicle documents.
+            </p>
+
+            <a
+                href="{{ url_for('file_vehicle') }}"
+                class="service-btn"
+            >
+                Vehicle Transfer
+            </a>
+
+        </div>
+
+
+        <!-- PROPERTY TRANSFER -->
+
+        <div class="transfer-option-card">
+
+            <div class="transfer-option-icon">
+                🏠
+            </div>
+
+            <h2>
+                Property Transfer
+            </h2>
+
+            <p>
+                Submit property transfer information
+                securely for digital processing.
+            </p>
+
+            <a
+                href="{{ url_for('file_property') }}"
+                class="service-btn"
+            >
+                Property Transfer
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="transfer-back">
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

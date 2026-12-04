@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Denied Files</title>
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='department/css/style.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='department/css/denied_files.css') }}?v=1"
+>
+</head>
+
+<body class="denied-files-page">
+
+<div>
+
+<h2>DENIED FILES</h2>
+
+<table class="request-table">
+
+<tr>
+<th>Application No</th>
+<th>Applicant</th>
+<th>File Type</th>
+</tr>
+
+{% for req in requests %}
+
+<tr>
+
+<td>{{ req["application_no"] }}</td>
+
+<td>{{ req["applicant_name"] }}</td>
+
+<td>{{ req["file_type"] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="{{ url_for('department_dashboard') }}">
+<div class="denied-back-area">
+
+    <button
+        type="button"
+        class="denied-back-btn"
+        onclick="history.back()"
+    >
+        ← Back to Dashboard
+    </button>
+
+</div>
+</a>
+
+</div>
+
+</body>
+
+</html>

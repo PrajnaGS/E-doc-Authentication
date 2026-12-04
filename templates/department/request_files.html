@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Request Files - E-DOC</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='department/css/style.css') }}"
+    >
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='department/css/request_files.css') }}?v=1"
+>
+</head>
+
+<body class="request-files-page">
+
+    <div>
+
+        <!-- HEADER -->
+        <header class="department-header">
+
+            <div class="brand">
+
+                <img
+    src="{{ url_for(
+        'static',
+        filename='department/images/edoc-new.png'
+    ) }}"
+    alt="E-DOC"
+    class="brand-logo"
+>
+
+                <div class="brand-text">
+                    <h1>E-DOC</h1>
+                    <p>Secure Digital Document Transfer Portal</p>
+                </div>
+
+            </div>
+
+            <div class="department-bar">
+
+                <span>DEPARTMENT PORTAL</span>
+
+                <span>
+                    Government Digital Document Services
+                    • Secure • Verified • Digital
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE -->
+        <main class="request-page">
+
+            <div class="page-heading">
+
+                <h2>Request Files</h2>
+
+                <p>
+                    Applications awaiting departmental verification.
+                </p>
+
+            </div>
+   
+            <!-- REQUEST CARD -->
+            <section class="request-card">
+
+                <div class="request-card-header">
+
+                    <h3>Pending Applications</h3>
+
+                    <p>
+                        Review the submitted application details and verify
+                        the applicant's digital signature before processing.
+                    </p>
+
+                </div>
+
+
+                <!-- ONLY ONE TABLE -->
+                <div class="request-table-wrapper">
+
+                    <table class="request-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Application No.</th>
+                                <th>Applicant Name</th>
+                                <th>Requested File</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for req in requests %}
+
+                            <tr>
+
+                                <td class="application-number">
+                                    {{ req["application_no"] }}
+                                </td>
+
+                                <td>
+                                    {{ req["applicant_name"] }}
+                                </td>
+
+                                <td>
+                                    {{ req["file_type"] }}
+                                </td>
+
+                                <td>
+
+                                    <span class="status status-pending">
+                                        {{ req["status"] }}
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <a
+                                        href="{{ url_for(
+                                            'department_signature',
+                                            request_id=req['id']
+                                        ) }}"
+                                        class="verify-button"
+                                    >
+                                        VERIFY
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="no-requests"
+                                >
+                                    No pending applications.
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- BACK BUTTON -->
+           <a
+    href="{{ url_for('department_dashboard') }}"
+    class="back-btn"
+>
+    ← Back to Dashboard
+</a>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="department-footer">
+
+            <strong>
+                E-DOC Government Digital Portal
+            </strong>
+
+            <span>
+                Secure document verification and transfer system
+                • Department Authorized Access
+            </span>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

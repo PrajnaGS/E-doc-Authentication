@@ -1,0 +1,39 @@
+.continue-btn {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 8px rgba(23, 105, 194, 0.18);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.continue-btn:hover {
+    background: #0b4f9c;
+    border-color: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 12px rgba(23, 105, 194, 0.24);
+}
+
+.continue-btn:active {
+    transform: translateY(0);
+}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='user/css/login.css') }}?v=1"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="user-login-page">
+
+    <div class="user-login-card">
+
+        <div class="user-login-heading">
+
+            <h2>
+                User Sign In
+            </h2>
+
+            <p>
+                Sign in to securely access your E-DOC account.
+            </p>
+
+        </div>
+
+
+        <form
+            method="POST"
+            class="user-login-form"
+        >
+
+            <div class="user-form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="user-form-control"
+                    placeholder="Enter registered email address"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="user-form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="user-form-control"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="user-login-btn"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+
+        <div class="user-login-bottom">
+
+            <span>
+                Don't have an account?
+            </span>
+
+            <a href="{{ url_for('signup_phone') }}">
+                Create an account
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

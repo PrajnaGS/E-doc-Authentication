@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Approved Files - E-DOC</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='department/css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='department/css/approved_files.css') }}?v=1"
+    >
+</head>
+
+<body class="approved-files-page">
+
+<div>
+
+<h2>APPROVED FILES</h2>
+
+<table class="request-table">
+
+<tr>
+<th>Application No</th>
+<th>Applicant</th>
+<th>File Type</th>
+</tr>
+
+{% for req in requests %}
+
+<tr>
+
+<td>{{ req["application_no"] }}</td>
+
+<td>{{ req["applicant_name"] }}</td>
+
+<td>{{ req["file_type"] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="{{ url_for('department_dashboard') }}">
+<button>Back</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

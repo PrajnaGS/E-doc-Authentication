@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Signature Verification</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='department/css/style.css') }}"
+    >
+</head>
+
+<body>
+
+<!-- =====================================================
+     GOVERNMENT HEADER
+     ===================================================== -->
+
+<header class="gov-header">
+
+    <div class="gov-header-inner">
+
+        <div class="gov-brand">
+
+            <img
+                src="{{ url_for('static', filename='department/images/edoc-new.png') }}"
+                class="gov-logo"
+                alt="E-DOC Logo"
+            >
+
+            <div class="gov-title">
+
+                <strong>E-DOC</strong>
+
+                <span>
+                    Secure Digital Document Portal
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="portal-label">
+            DEPARTMENT PORTAL
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     BLUE GOVERNMENT STRIP
+     ===================================================== -->
+
+<div class="gov-strip">
+
+    <div class="gov-strip-inner">
+
+        <span>
+            Department Document Verification
+        </span>
+
+        <span>
+            Authorized Officer Access
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+     ===================================================== -->
+
+<main class="department-page">
+
+    <div class="verification-card">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="verification-header">
+
+            <div class="verification-icon">
+                🔎
+            </div>
+
+            <div>
+
+                <h1>
+                    Signature Verification
+                </h1>
+
+                <p>
+                    Review the application and verify the submitted documents.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             APPLICATION DETAILS
+             ================================================= -->
+
+        <div class="details-box">
+
+            <h3>
+                Application Details
+            </h3>
+
+
+            <div class="details-grid">
+
+                <div>
+                    <span>Application No.</span>
+                    <strong>
+                        {{ request["application_no"] }}
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>Applicant Name</span>
+                    <strong>
+                        {{ request["applicant_name"] }}
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>Requested File</span>
+                    <strong>
+                        {{ request["file_type"]|title }}
+                    </strong>
+                </div>
+
+
+                <div>
+                    <span>Current Status</span>
+                    <strong>
+                        {{ request["status"] }}
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             STORED SIGNATURE
+             ================================================= -->
+
+        <section class="verification-section">
+
+            <h2>
+                Applicant Signature
+            </h2>
+
+            <p class="section-description">
+                Signature submitted by the applicant during document transfer.
+            </p>
+
+
+            <div class="stored-signature-box">
+
+                <img
+                    src="{{ request['stored_signature'] }}"
+                    alt="Applicant Signature"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DOCUMENTS
+             ================================================= -->
+
+        <section class="verification-section">
+
+            <h2>
+                Uploaded Documents
+            </h2>
+
+            <p class="section-description">
+                Review all supporting documents before making a decision.
+            </p>
+
+
+            <table class="request-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Document
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                {% if request["file_type"] == "vehicle" %}
+
+
+                    <tr>
+
+                        <td>
+                            Vehicle Photo
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'uploaded_file',
+                                    folder='vehicles',
+                                    filename=request['vehicle_photo']
+                                ) }}"
+                                target="_blank"
+                                class="document-link"
+                            >
+                                View Document
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            RC Book
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'uploaded_file',
+                                    folder='vehicles',
+                                    filename=request['rc_book']
+                                ) }}"
+                                target="_blank"
+                                class="document-link"
+                            >
+                                View Document
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            Insurance Certificate
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'uploaded_file',
+                                    folder='vehicles',
+                                    filename=request['insurance']
+                                ) }}"
+                                target="_blank"
+                                class="document-link"
+                            >
+                                View Document
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            Pollution Certificate
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'uploaded_file',
+                                    folder='vehicles',
+                                    filename=request['pollution_certificate']
+                                ) }}"
+                                target="_blank"
+                                class="document-link"
+                            >
+                                View Document
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            Owner Aadhaar
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'uploaded_file',
+                                    folder='vehicles',
+                                    filename=request['owner_aadhaar']
+                                ) }}"
+                                target="_blank"
+                                class="document-link"
+                            >
+                                View Document
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            Buyer Aadhaar
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'uploaded_file',
+                                    folder='vehicles',
+                                    filename=request['buyer_aadhaar']
+                                ) }}"
+                                target="_blank"
+                                class="document-link"
+                            >
+                                View Document
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="2">
+                            No uploaded documents available for this request.
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- =================================================
+             REMARKS
+             ================================================= -->
+
+        <section class="verification-section">
+
+            <h2>
+                Officer Remarks
+            </h2>
+
+            <p class="section-description">
+                Enter any remarks regarding the document verification.
+            </p>
+
+
+            <textarea
+                id="remarks"
+                class="remarks-input"
+                rows="5"
+                placeholder="Enter officer remarks..."
+            ></textarea>
+
+        </section>
+
+
+        <!-- =================================================
+             ACTIONS
+             ================================================= -->
+
+        <div class="verification-actions">
+
+
+            <!-- ACCEPT -->
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'signature_accept',
+                    request_id=request['id']
+                ) }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="remarks"
+                    id="acceptRemarks"
+                >
+
+                <button
+                    type="submit"
+                    class="accept-btn"
+                    onclick="
+                        document.getElementById('acceptRemarks').value =
+                        document.getElementById('remarks').value;
+                    "
+                >
+                    ✓ ACCEPT APPLICATION
+                </button>
+
+            </form>
+
+
+            <!-- REJECT -->
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'signature_reject',
+                    request_id=request['id']
+                ) }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="remarks"
+                    id="rejectRemarks"
+                >
+
+                <button
+                    type="submit"
+                    class="reject-btn"
+                    onclick="
+                        document.getElementById('rejectRemarks').value =
+                        document.getElementById('remarks').value;
+                    "
+                >
+                    ✕ REJECT APPLICATION
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+        <!-- BACK -->
+
+        <div class="back-section">
+
+            <a href="{{ url_for('department_request') }}">
+                ← Back to Requests
+            </a>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer class="gov-footer">
+
+    <div>
+
+        <strong>
+            E-DOC Secure Digital Document Portal
+        </strong>
+
+        <span>
+            Authorized Department Use Only
+        </span>
+
+    </div>
+
+    <div>
+        © Government Digital Services
+    </div>
+
+</footer>
+
+</body>
+
+</html>

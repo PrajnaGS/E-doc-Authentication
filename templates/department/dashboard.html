@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Department Dashboard - E-DOC</title>
+
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='department/css/style.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='department/css/dashboard.css') }}?v=1"
+>
+</head>
+
+<body class="department-dashboard-page">
+
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header class="dashboard-top-header">
+
+    <div class="dashboard-top-inner">
+
+        <div class="dashboard-brand">
+
+            <img
+                src="{{ url_for('static', filename='department/images/edoc-new.png') }}"
+                alt="E-DOC"
+                class="dashboard-logo"
+            >
+
+            <div class="dashboard-brand-text">
+
+                <h1>E-DOC</h1>
+
+                <p>
+                    Secure Digital Document Transfer Portal
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-portal-label">
+            DEPARTMENT PORTAL
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-blue-strip">
+
+        <div class="dashboard-blue-strip-inner">
+
+            <span>
+                Government Digital Document Services
+            </span>
+
+            <span>
+                Secure • Verified • Digital
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     DASHBOARD CONTENT
+     ========================================================= -->
+
+<main class="dashboard-main">
+
+
+    <div class="dashboard-page-heading">
+
+        <div>
+
+            <h2>
+                Department Dashboard
+            </h2>
+
+            <p>
+                Review, verify and process secure digital
+                document transfer requests.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('department_login') }}"
+            class="dashboard-logout-btn"
+        >
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         DASHBOARD CARDS
+         ===================================================== -->
+
+    <section class="dashboard-card-grid">
+
+
+        <!-- REQUEST FILES -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-card-icon">
+                📄
+            </div>
+
+            <div class="dashboard-stat-content">
+
+                <h3>
+                    Request Files
+                </h3>
+
+                <p>
+                    Applications waiting for verification.
+                </p>
+
+                <div class="dashboard-stat-number">
+                    {{ pending }}
+                </div>
+
+                <a
+                    href="{{ url_for('department_request') }}"
+                    class="dashboard-action-btn"
+                >
+                    Open Requests
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- APPROVED -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-card-icon dashboard-approved-icon">
+                ✓
+            </div>
+
+            <div class="dashboard-stat-content">
+
+                <h3>
+                    Approved
+                </h3>
+
+                <p>
+                    Successfully verified applications.
+                </p>
+
+                <div class="dashboard-stat-number">
+                    {{ approved }}
+                </div>
+
+                <a
+                    href="{{ url_for('approved_files') }}"
+                    class="dashboard-action-btn"
+                >
+                    View Approved
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- DENIED -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="dashboard-card-icon dashboard-denied-icon">
+                ✕
+            </div>
+
+            <div class="dashboard-stat-content">
+
+                <h3>
+                    Denied
+                </h3>
+
+                <p>
+                    Applications that were rejected by the department.
+                </p>
+
+                <div class="dashboard-stat-number">
+                    {{ denied }}
+                </div>
+
+                <a
+                    href="{{ url_for('denied_files') }}"
+                    class="dashboard-action-btn"
+                >
+                    View Denied
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SECURITY NOTICE
+         ===================================================== -->
+
+    <section class="dashboard-security-box">
+
+        <div class="dashboard-security-icon">
+            🔐
+        </div>
+
+        <div>
+
+            <h3>
+                Secure Department Access
+            </h3>
+
+            <p>
+                Your department credentials are protected
+                and should not be shared with anyone.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer class="dashboard-footer">
+
+    <div class="dashboard-footer-inner">
+
+        <div>
+
+            <strong>
+                E-DOC Secure Portal
+            </strong>
+
+            <span>
+                Department Digital Services
+            </span>
+
+        </div>
+
+        <span>
+            Secure • Verified • Digital
+        </span>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

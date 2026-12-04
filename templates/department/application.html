@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='department/css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="top-bar">
+
+<h2>DEPARTMENT END</h2>
+
+</div>
+
+<div class="dashboard-container">
+
+<img
+src="{{ url_for('static',
+filename='department/images/logo.png') }}"
+class="logo">
+
+<h1>E-DOC Authentication</h1>
+
+<p>Secure digital transfer using PNG Signature</p>
+
+<h2 class="dashboard-title">
+
+DASHBOARD
+
+</h2>
+
+<div class="dashboard-grid">
+
+<a href="/department/request" class="card large-card">
+
+<h2>📄 REQUEST FILES</h2>
+
+<p>Applications waiting for verification.</p>
+
+<button>OPEN</button>
+
+</a>
+
+<a href="/department/approved" class="card">
+
+<h2>✅ APPROVED FILES</h2>
+
+<p>Completed applications.</p>
+
+<button>OPEN</button>
+
+</a>
+
+<a href="/department/denied" class="card">
+
+<h2>❌ DENIED FILES</h2>
+
+<p>Rejected applications.</p>
+
+<button>OPEN</button>
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

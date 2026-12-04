@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>E-DOC User Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='user/css/dashboard.css') }}?v=2"
+    >
+
+</head>
+
+
+<body class="user-dashboard-page">
+
+
+<!-- =====================================================
+     HEADER
+     ===================================================== -->
+
+<header class="user-top-header">
+
+    <div class="user-header-inner">
+
+        <div class="user-brand">
+
+            <img
+                src="{{ url_for('static', filename='department/images/edoc-new.png') }}"
+                alt="E-DOC"
+                class="user-logo"
+            >
+
+            <div class="user-brand-text">
+
+                <h1>E-DOC</h1>
+
+                <p>
+                    Secure Digital Document Transfer Portal
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="user-portal-label">
+            USER PORTAL
+        </div>
+
+    </div>
+
+
+    <div class="user-blue-strip">
+
+        <div class="user-blue-strip-inner">
+
+            <span>
+                Government Digital Document Services
+            </span>
+
+            <span>
+                Secure • Verified • Digital
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+     ===================================================== -->
+
+<main class="user-dashboard-main">
+
+    <!-- PAGE HEADING -->
+
+    <section class="user-dashboard-heading">
+
+        <h2>
+            Digital Transfer Services
+        </h2>
+
+        <p>
+            Select the document transfer service you want to use.
+        </p>
+
+    </section>
+<div class="user-history-action">
+
+    <a
+        href="{{ url_for('user_history') }}"
+        class="user-history-btn"
+    >
+
+        <span>
+            📋 My Submission History
+        </span>
+
+
+        {% if unread_responses and unread_responses > 0 %}
+
+            <span class="history-notification-badge">
+
+                {{ unread_responses }}
+
+                {% if unread_responses == 1 %}
+                    New Response
+                {% else %}
+                    New Responses
+                {% endif %}
+
+            </span>
+
+        {% endif %}
+
+    </a>
+
+</div>
+
+    <!-- WELCOME -->
+
+    <section class="user-welcome-card">
+
+        <div class="user-welcome-icon">
+            👤
+        </div>
+
+        <div>
+
+            <h3>
+                Welcome to E-DOC
+            </h3>
+
+            <p>
+                Signed in with
+                <strong>{{ user["email"] }}</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSFER OPTIONS -->
+
+    <section class="transfer-service-grid">
+
+
+        <!-- VEHICLE TRANSFER -->
+
+        <article class="transfer-service-card">
+
+            <div class="transfer-service-icon">
+                🚗
+            </div>
+
+            <div class="transfer-service-content">
+
+                <h3>
+                    Vehicle Transfer
+                </h3>
+
+                <p>
+                    Securely transfer vehicle ownership by submitting
+                    vehicle information and the required supporting documents.
+                </p>
+
+                <a
+                    href="{{ url_for('file_vehicle') }}"
+                    class="transfer-service-btn"
+                >
+                    Start Vehicle Transfer
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PROPERTY TRANSFER -->
+
+        <article class="transfer-service-card">
+
+            <div class="transfer-service-icon property-transfer-icon">
+                🏠
+            </div>
+
+            <div class="transfer-service-content">
+
+                <h3>
+                    Property Transfer
+                </h3>
+
+                <p>
+                    Securely transfer property ownership by submitting
+                    property information and the required ownership documents.
+                </p>
+
+                <a
+                    href="{{ url_for('file_property') }}"
+                    class="transfer-service-btn"
+                >
+                    Start Property Transfer
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- SECURITY NOTICE -->
+
+    <section class="user-security-box">
+
+        <div class="user-security-icon">
+            🔐
+        </div>
+
+        <div>
+
+            <h3>
+                Secure Digital Transfer
+            </h3>
+
+            <p>
+                Your documents are securely processed through the
+                E-DOC digital document transfer system.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+
+<footer class="user-footer">
+
+    <div class="user-footer-inner">
+
+        <div>
+
+            <strong>
+                E-DOC Secure Portal
+            </strong>
+
+            <span>
+                Digital Document Services
+            </span>
+
+        </div>
+
+        <span>
+            Secure • Verified • Digital
+        </span>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

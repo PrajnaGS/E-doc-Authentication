@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Submission History - E-DOC</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='user/css/dashboard.css') }}?v=5"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='user/css/history.css') }}?v=1"
+    >
+
+</head>
+
+
+<body class="user-dashboard-page user-history-page">
+
+
+<header class="user-top-header">
+
+    <div class="user-header-inner">
+
+        <div class="user-brand">
+
+            <img
+                src="{{ url_for('static', filename='department/images/edoc-new.png') }}"
+                alt="E-DOC"
+                class="user-logo"
+            >
+
+            <div class="user-brand-text">
+
+                <h1>E-DOC</h1>
+
+                <p>
+                    Secure Digital Document Transfer Portal
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="user-portal-label">
+            USER PORTAL
+        </div>
+
+    </div>
+
+
+    <div class="user-blue-strip">
+
+        <div class="user-blue-strip-inner">
+
+            <span>
+                Government Digital Document Services
+            </span>
+
+            <span>
+                Secure • Verified • Digital
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="user-history-main">
+
+
+    <div class="history-heading-row">
+
+        <div>
+
+            <h2>
+                My Submission History
+            </h2>
+
+            <p>
+                View your submitted transfer applications and
+                department responses.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="history-back-btn"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    {% if requests %}
+
+
+        <div class="history-table-card">
+
+            <div class="history-table-scroll">
+
+                <table class="history-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Application No.
+                            </th>
+
+                            <th>
+                                Service
+                            </th>
+
+                            <th>
+                                Submitted On
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Department Response
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% for req in requests %}
+
+
+                        {% set status =
+                            (req["status"] or "Pending")|lower
+                        %}
+
+
+                        <tr>
+
+
+                            <!-- APPLICATION NUMBER -->
+
+                            <td>
+
+                                <strong class="history-app-number">
+                                    {{ req["application_no"] }}
+                                </strong>
+
+                            </td>
+
+
+                            <!-- SERVICE TYPE -->
+
+                            <td>
+
+                                {% if
+                                    (req["file_type"] or "")|lower
+                                    == "vehicle"
+                                %}
+
+                                    <span class="history-service">
+                                        🚗 Vehicle Transfer
+                                    </span>
+
+
+                                {% elif
+                                    (req["file_type"] or "")|lower
+                                    == "property"
+                                %}
+
+                                    <span class="history-service">
+                                        🏠 Property Transfer
+                                    </span>
+
+
+                                {% else %}
+
+                                    <span class="history-service">
+                                        {{ req["file_type"]|title }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- SUBMISSION DATE -->
+
+                            <td>
+
+                                {{ req["request_date"] or "—" }}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                <span
+                                    class="
+                                        history-status
+                                        status-{{ status }}
+                                    "
+                                >
+
+                                    {{ status|title }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- DEPARTMENT RESPONSE -->
+
+                            <td class="history-response-cell">
+
+
+                                {% if
+                                    status in
+                                    ["approved", "denied"]
+                                %}
+
+
+                                    {% if not req["response_seen"] %}
+
+                                        <span class="new-response-badge">
+                                            NEW RESPONSE
+                                        </span>
+
+                                    {% endif %}
+
+
+                                    {% if req["remarks"] %}
+
+                                        <p class="history-response-text">
+
+                                            {{ req["remarks"] }}
+
+                                        </p>
+
+
+                                    {% elif status == "approved" %}
+
+                                        <p class="history-response-text">
+
+                                            Your application has been
+                                            approved by the department.
+
+                                        </p>
+
+
+                                    {% else %}
+
+                                        <p class="history-response-text">
+
+                                            Your application has been
+                                            denied by the department.
+
+                                        </p>
+
+                                    {% endif %}
+
+
+                                    {% if req["response_updated_at"] %}
+
+                                        <small class="response-time">
+
+                                            Response:
+                                            {{ req["response_updated_at"] }}
+
+                                        </small>
+
+                                    {% endif %}
+
+
+                                {% else %}
+
+                                    <span class="waiting-response">
+
+                                        Waiting for department review.
+
+                                    </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    {% else %}
+
+
+        <section class="history-empty">
+
+            <div class="history-empty-icon">
+                📄
+            </div>
+
+
+            <h3>
+                No submissions yet
+            </h3>
+
+
+            <p>
+
+                Your Vehicle Transfer and Property Transfer
+                applications will appear here after submission.
+
+            </p>
+
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="history-start-btn"
+            >
+                Start a Transfer
+            </a>
+
+        </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+</body>
+
+</html>

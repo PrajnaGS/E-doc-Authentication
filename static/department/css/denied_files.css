@@ -1,0 +1,274 @@
+/* =========================================================
+   E-DOC DENIED FILES PAGE
+   PAGE-SPECIFIC ONLY
+   ========================================================= */
+
+body.denied-files-page,
+body.denied-files-page * {
+    box-sizing: border-box;
+}
+
+body.denied-files-page {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+    background: #eef4fb;
+    color: #173f6b;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.denied-files-page .denied-files-main {
+    width: min(1100px, calc(100% - 40px));
+
+    margin: 42px auto 60px;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+.denied-files-page .denied-files-heading {
+    margin-bottom: 25px;
+}
+
+
+.denied-files-page .denied-files-heading h2 {
+    margin: 0;
+
+    color: #0b447f;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+
+.denied-files-page .denied-files-heading p {
+    margin: 8px 0 0;
+
+    color: #6683a5;
+
+    font-size: 15px;
+}
+
+
+/* RED DENIED INDICATOR */
+
+.denied-files-page .denied-files-heading h2::after {
+    content: "";
+
+    display: block;
+
+    width: 55px;
+    height: 4px;
+
+    margin-top: 10px;
+
+    background: #dc3545;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   TABLE CARD
+   ========================================================= */
+
+.denied-files-page .denied-table-card {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 14px;
+
+    box-shadow:
+        0 7px 24px rgba(20, 70, 120, 0.09);
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.denied-files-page .request-table {
+    width: 100%;
+
+    margin: 0;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+   ========================================================= */
+
+.denied-files-page .request-table th {
+    padding: 16px 20px;
+
+    background: #0b4f9c;
+    color: #ffffff;
+
+    border: none;
+
+    text-align: left;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   TABLE CELLS
+   ========================================================= */
+
+.denied-files-page .request-table td {
+    padding: 18px 20px;
+
+    background: #ffffff;
+    color: #234d79;
+
+    border-bottom: 1px solid #e4edf6;
+
+    font-size: 15px;
+}
+
+
+.denied-files-page .request-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ROW HOVER */
+
+.denied-files-page .request-table tbody tr:hover td {
+    background: #f7fbff;
+}
+
+
+/* APPLICATION NUMBER */
+
+.denied-files-page .request-table td:first-child {
+    color: #1769c2;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   DENIED STATUS ACCENT
+   ========================================================= */
+
+.denied-files-page .request-table tbody tr {
+    position: relative;
+}
+
+
+.denied-files-page .request-table tbody tr td:first-child {
+    border-left: 4px solid #dc3545;
+}
+
+
+/* =========================================================
+   BACK AREA
+   ========================================================= */
+
+.denied-files-page .denied-back-area {
+    margin-top: 24px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.denied-files-page .denied-back-btn {
+    min-height: 43px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.denied-files-page .denied-back-btn:hover {
+    background: #0b4f9c;
+
+    border-color: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 12px rgba(23, 105, 194, 0.20);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .denied-files-page .denied-files-main {
+    width: min(900px, calc(100% - 40px));
+    margin: 42px auto 60px;
+}
+
+
+    .denied-files-page .denied-files-heading h2 {
+        font-size: 27px;
+    }
+
+
+    .denied-files-page .denied-table-card {
+        overflow-x: auto;
+    }
+
+
+    .denied-files-page .request-table {
+        min-width: 650px;
+    }
+
+
+    .denied-files-page .request-table th,
+    .denied-files-page .request-table td {
+        padding: 13px 16px;
+
+        font-size: 14px;
+    }
+
+}

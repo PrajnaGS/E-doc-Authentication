@@ -1,0 +1,435 @@
+/* =========================================================
+   E-DOC REQUEST FILES PAGE
+   REQUEST PAGE ONLY
+   ========================================================= */
+
+body.request-files-page,
+body.request-files-page * {
+    box-sizing: border-box;
+}
+
+body.request-files-page {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+    background: #eef4fb;
+    color: #173f6b;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.request-files-page .top-header {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-top: 5px solid #0b4f9c;
+    border-bottom: 1px solid #d5e2f1;
+}
+
+.request-files-page .header-main {
+    width: min(1050px, calc(100% - 40px));
+
+    min-height: 105px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.request-files-page .header-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+.request-files-page .header-logo img,
+.request-files-page .login-logo {
+    width: 72px;
+    height: 72px;
+
+    object-fit: contain;
+
+    display: block;
+
+    padding: 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #d4e2f0;
+    border-radius: 13px;
+}
+
+.request-files-page .header-title h1 {
+    margin: 0;
+
+    color: #0753a2;
+
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.request-files-page .header-title p {
+    margin: 6px 0 0;
+
+    color: #527497;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   DEPARTMENT PORTAL BUTTON
+   ========================================================= */
+
+.request-files-page .department-portal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    background: #eef6ff;
+    color: #0753a2;
+
+    border: 1px solid #c7ddf3;
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BLUE STRIP
+   ========================================================= */
+
+.request-files-page .top-nav {
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 0 max(20px, calc((100% - 1050px) / 2));
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    background: #0b4f9c;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.request-files-page .top-nav span {
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.request-files-page .dashboard-container {
+    width: min(950px, calc(100% - 40px));
+
+    margin: 36px auto 55px;
+}
+
+
+/* PAGE TITLE */
+
+.request-files-page .dashboard-heading h1,
+.request-files-page h1 {
+    margin: 0 0 8px;
+
+    color: #0b447f;
+
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.request-files-page .dashboard-heading p {
+    margin: 0;
+
+    color: #6683a5;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   PENDING SECTION
+   ========================================================= */
+
+.request-files-page h2 {
+    margin: 28px 0 8px;
+
+    color: #0b447f;
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.request-files-page h2 + p {
+    margin: 0 0 20px;
+
+    color: #6683a5;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   TABLE
+   ========================================================= */
+
+.request-files-page .request-table {
+    width: 100%;
+
+    margin-top: 18px;
+
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 13px;
+
+    box-shadow:
+        0 7px 22px rgba(20, 70, 120, 0.08);
+}
+
+.request-files-page .request-table th {
+    padding: 14px 16px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: none;
+
+    text-align: left;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.request-files-page .request-table td {
+    padding: 15px 16px;
+
+    background: #ffffff;
+    color: #234d79;
+
+    border-bottom: 1px solid #e4edf6;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.request-files-page .request-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.request-files-page .request-table tbody tr:hover td {
+    background: #f6faff;
+}
+
+
+/* COLUMN WIDTHS */
+
+.request-files-page .request-table th:nth-child(1),
+.request-files-page .request-table td:nth-child(1) {
+    width: 24%;
+}
+
+.request-files-page .request-table th:nth-child(2),
+.request-files-page .request-table td:nth-child(2) {
+    width: 25%;
+}
+
+.request-files-page .request-table th:nth-child(3),
+.request-files-page .request-table td:nth-child(3) {
+    width: 23%;
+}
+
+.request-files-page .request-table th:nth-child(4),
+.request-files-page .request-table td:nth-child(4) {
+    width: 14%;
+}
+
+.request-files-page .request-table th:nth-child(5),
+.request-files-page .request-table td:nth-child(5) {
+    width: 14%;
+}
+
+
+/* =========================================================
+   ACTION LINKS / BUTTONS
+   ========================================================= */
+
+.request-files-page .request-table a,
+.request-files-page .request-table button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 36px;
+
+    padding: 8px 13px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   BACK TO DASHBOARD
+   ========================================================= */
+
+.request-files-page .back-btn,
+.request-files-page a[href*="dashboard"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 22px;
+
+    padding: 10px 17px;
+
+    min-height: 42px;
+
+    background: #ffffff;
+    color: #1769c2;
+
+    border: 1px solid #b8cee5;
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.request-files-page .back-btn:hover,
+.request-files-page a[href*="dashboard"]:hover {
+    background: #edf6ff;
+
+    border-color: #1769c2;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.request-files-page .footer {
+    width: min(950px, calc(100% - 40px));
+
+    margin: 30px auto 0;
+
+    padding: 22px 10px;
+
+    background: transparent;
+
+    border-top: 1px solid #cfddeb;
+}
+
+.request-files-page .footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #6683a5;
+
+    font-size: 13px;
+}
+
+.request-files-page .footer strong {
+    color: #0b447f;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .request-files-page .header-main {
+        width: calc(100% - 24px);
+
+        padding: 15px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .request-files-page .top-nav {
+        padding: 10px 12px;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .request-files-page .dashboard-container {
+        width: calc(100% - 24px);
+
+        margin-top: 26px;
+    }
+
+    .request-files-page .request-table {
+        display: block;
+
+        overflow-x: auto;
+
+        table-layout: auto;
+    }
+
+    .request-files-page .request-table th,
+    .request-files-page .request-table td {
+        min-width: 140px;
+    }
+
+    .request-files-page .footer {
+        width: calc(100% - 24px);
+    }
+
+    .request-files-page .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

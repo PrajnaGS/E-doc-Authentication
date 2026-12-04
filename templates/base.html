@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>E-Doc</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+{% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="auth-shell">
+
+    <!-- LEFT BRAND PANEL -->
+    <div class="brand-panel">
+
+        <div class="brand-content">
+
+   <div class="brand-logo">
+    <div class="logo-document">
+        <span>E</span>
+    </div>
+</div>
+
+           <h1>E-DOC</h1>
+
+<h2>
+    Secure Digital
+    <br>
+    Document Transfer
+</h2>
+
+<p>
+    Authenticate, sign and securely
+    transfer your important documents
+    through a trusted digital platform.
+</p>
+
+        </div>
+
+        <!-- Decorative circles -->
+        <div class="decor-circle circle-one"></div>
+        <div class="decor-circle circle-two"></div>
+        <div class="decor-circle circle-three"></div>
+
+    </div>
+
+
+    <!-- RIGHT CONTENT PANEL -->
+    <div class="content-panel">
+
+        <div class="content-inner">
+
+            <!-- Small logo -->
+            <div class="mobile-logo">
+                E-DOC
+            </div>
+
+            <div class="app-title">
+                E-Doc Authentication
+            </div>
+
+            <div class="app-subtitle">
+                Secure digital transfer using PIN &amp; signature
+            </div>
+
+
+            <!-- FLASH MESSAGES -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            <!-- PAGE CONTENT -->
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

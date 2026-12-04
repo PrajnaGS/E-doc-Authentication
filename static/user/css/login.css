@@ -1,0 +1,268 @@
+/* =========================================================
+   E-DOC USER LOGIN
+   USER LOGIN PAGE ONLY
+   ========================================================= */
+
+.user-login-page,
+.user-login-page * {
+    box-sizing: border-box;
+}
+
+.user-login-page {
+    width: min(520px, calc(100% - 32px));
+
+    margin: 42px auto 60px;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+/* LOGIN CARD */
+
+.user-login-page .user-login-card {
+    width: 100%;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 30px rgba(20, 70, 120, 0.10);
+}
+
+
+/* HEADING */
+
+.user-login-page .user-login-heading {
+    padding: 26px 30px 20px;
+}
+
+.user-login-page .user-login-heading h2 {
+    margin: 0;
+
+    color: #0b447f;
+
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.user-login-page .user-login-heading p {
+    margin: 7px 0 0;
+
+    color: #6683a5;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* FORM */
+
+.user-login-page .user-login-form {
+    padding: 8px 30px 28px;
+}
+
+.user-login-page .user-form-group {
+    margin-bottom: 19px;
+}
+
+.user-login-page .user-form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #234d79;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* INPUTS */
+
+.user-login-page .user-form-control {
+    width: 100%;
+    min-height: 47px;
+
+    padding: 11px 14px;
+
+    background: #ffffff;
+    color: #173f6b;
+
+    border: 1px solid #c8d8e9;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.user-login-page .user-form-control::placeholder {
+    color: #8ca0b6;
+}
+
+.user-login-page .user-form-control:focus {
+    border-color: #1769c2;
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 194, 0.12);
+}
+
+
+/* SIGN IN BUTTON */
+
+.user-login-page .user-login-btn {
+    width: 100%;
+    min-height: 47px;
+
+    margin-top: 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.user-login-page .user-login-btn:hover {
+    background: #0b4f9c;
+
+    border-color: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 12px rgba(23, 105, 194, 0.20);
+}
+
+
+/* CREATE ACCOUNT */
+
+.user-login-page .user-login-bottom {
+    padding: 18px 25px 21px;
+
+    background: #f7fbff;
+
+    border-top: 1px solid #e0e9f3;
+
+    text-align: center;
+
+    color: #6683a5;
+
+    font-size: 14px;
+}
+
+.user-login-page .user-login-bottom a {
+    margin-left: 5px;
+
+    color: #1769c2;
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.user-login-page .user-login-bottom a:hover {
+    color: #0b4f9c;
+
+    text-decoration: underline;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .user-login-page {
+        width: calc(100% - 24px);
+
+        margin: 25px auto 40px;
+    }
+
+    .user-login-page .user-login-heading {
+        padding: 23px 22px 18px;
+    }
+
+    .user-login-page .user-login-form {
+        padding: 7px 22px 24px;
+    }
+
+    .user-login-page .user-login-heading h2 {
+        font-size: 25px;
+    }
+}
+.verify-btn {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 8px rgba(23, 105, 194, 0.18);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.verify-btn:hover {
+    background: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 5px 12px rgba(23, 105, 194, 0.24);
+}
+
+.verify-btn:active {
+    transform: translateY(0);
+}

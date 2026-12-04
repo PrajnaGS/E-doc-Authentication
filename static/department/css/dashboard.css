@@ -1,0 +1,769 @@
+/* =========================================================
+   =========================================================
+   FINAL DEPARTMENT DASHBOARD THEME
+   EXACT MATCH FOR CURRENT dashboard.html
+   SCOPED TO DASHBOARD ONLY
+   =========================================================
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE RESET - DASHBOARD ONLY
+   ========================================================= */
+
+body.department-dashboard-page,
+body.department-dashboard-page * {
+    box-sizing: border-box;
+}
+
+body.department-dashboard-page {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+    background: #eef4fb;
+    color: #173f6b;
+}
+
+
+/* =========================================================
+   TOP HEADER
+   ========================================================= */
+
+.department-dashboard-page .dashboard-top-header {
+    width: 100%;
+
+    background: #ffffff;
+
+    border-top: 5px solid #0b4f9c;
+    border-bottom: 1px solid #d5e2f1;
+}
+
+
+/* HEADER INNER */
+
+.department-dashboard-page .dashboard-top-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 105px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+
+/* =========================================================
+   BRAND / LOGO
+   ========================================================= */
+
+.department-dashboard-page .dashboard-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+.department-dashboard-page .dashboard-logo {
+    width: 72px;
+    height: 72px;
+
+    display: block;
+
+    object-fit: contain;
+
+    padding: 5px;
+
+    background: #ffffff;
+
+    border: 1px solid #d4e2f0;
+    border-radius: 13px;
+
+    box-shadow:
+        0 3px 12px rgba(20, 70, 120, 0.13);
+}
+
+
+/* =========================================================
+   E-DOC BRAND TEXT
+   ========================================================= */
+
+.department-dashboard-page .dashboard-brand-text h1 {
+    margin: 0;
+
+    color: #0753a2;
+
+    font-size: 29px;
+    font-weight: 800;
+
+    line-height: 1.1;
+}
+
+
+.department-dashboard-page .dashboard-brand-text p {
+    margin: 6px 0 0;
+
+    color: #527497;
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   DEPARTMENT PORTAL LABEL
+   ========================================================= */
+
+.department-dashboard-page .dashboard-portal-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 17px;
+
+    background: #eef6ff;
+    color: #0753a2;
+
+    border: 1px solid #c7ddf3;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BLUE STRIP
+   ========================================================= */
+
+.department-dashboard-page .dashboard-blue-strip {
+    width: 100%;
+
+    background: #0b4f9c;
+    color: #ffffff;
+
+    box-shadow:
+        0 3px 9px rgba(12, 71, 130, 0.12);
+}
+
+
+.department-dashboard-page .dashboard-blue-strip-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 44px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MAIN DASHBOARD
+   ========================================================= */
+
+.department-dashboard-page .dashboard-main {
+    width: min(1100px, calc(100% - 40px));
+
+    margin: 40px auto 60px;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
+
+.department-dashboard-page .dashboard-page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+
+.department-dashboard-page .dashboard-page-heading h2 {
+    margin: 0;
+
+    color: #0b447f;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    line-height: 1.2;
+}
+
+
+.department-dashboard-page .dashboard-page-heading p {
+    margin: 9px 0 0;
+
+    color: #6683a5;
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   LOGOUT BUTTON
+   ========================================================= */
+
+.department-dashboard-page .dashboard-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+
+    padding: 10px 19px;
+
+    background: #ffffff;
+    color: #1769c2;
+
+    border: 1px solid #b7cde3;
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.department-dashboard-page .dashboard-logout-btn:hover {
+    background: #edf6ff;
+
+    border-color: #1769c2;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   DASHBOARD CARD GRID
+   ========================================================= */
+
+.department-dashboard-page .dashboard-card-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================================
+   DASHBOARD CARD
+   ========================================================= */
+
+.department-dashboard-page .dashboard-stat-card {
+    min-width: 0;
+    min-height: 310px;
+
+    padding: 26px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-radius: 16px;
+
+    box-shadow:
+        0 7px 24px rgba(20, 70, 120, 0.09);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.department-dashboard-page .dashboard-stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 13px 32px rgba(20, 70, 120, 0.14);
+}
+
+
+/* =========================================================
+   CARD ICON
+   ========================================================= */
+
+.department-dashboard-page .dashboard-card-icon {
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin-bottom: 19px;
+
+    background: #edf6ff;
+    color: #1769c2;
+
+    border: 1px solid #d7e8fa;
+    border-radius: 13px;
+
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* APPROVED ICON */
+
+.department-dashboard-page .dashboard-approved-icon {
+    background: #e9f8ef;
+
+    color: #16804b;
+
+    border-color: #ccebd9;
+}
+
+
+/* DENIED ICON */
+
+.department-dashboard-page .dashboard-denied-icon {
+    background: #fff0f1;
+
+    color: #cf3545;
+
+    border-color: #f3d2d6;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+   ========================================================= */
+
+.department-dashboard-page .dashboard-stat-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+}
+
+
+/* TITLE */
+
+.department-dashboard-page .dashboard-stat-content h3 {
+    margin: 0 0 8px;
+
+    color: #0b447f;
+
+    font-size: 22px;
+    font-weight: 800;
+}
+
+
+/* DESCRIPTION */
+
+.department-dashboard-page .dashboard-stat-content p {
+    margin: 0 0 20px;
+
+    min-height: 44px;
+
+    color: #6683a5;
+
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   COUNT NUMBER
+   ========================================================= */
+
+.department-dashboard-page .dashboard-stat-number {
+    margin-top: auto;
+    margin-bottom: 18px;
+
+    color: #1769c2;
+
+    font-size: 38px;
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+/* APPROVED NUMBER */
+
+.department-dashboard-page
+.dashboard-stat-card:nth-child(2)
+.dashboard-stat-number {
+    color: #16804b;
+}
+
+
+/* DENIED NUMBER */
+
+.department-dashboard-page
+.dashboard-stat-card:nth-child(3)
+.dashboard-stat-number {
+    color: #cf3545;
+}
+
+
+/* =========================================================
+   DASHBOARD ACTION BUTTON
+   ========================================================= */
+
+.department-dashboard-page .dashboard-action-btn {
+    width: 100%;
+
+    min-height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    background: #1769c2;
+    color: #ffffff;
+
+    border: 1px solid #1769c2;
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.department-dashboard-page .dashboard-action-btn:hover {
+    background: #0b4f9c;
+
+    border-color: #0b4f9c;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 10px rgba(23, 105, 194, 0.20);
+}
+
+
+/* =========================================================
+   APPROVED BUTTON
+   ========================================================= */
+
+.department-dashboard-page
+.dashboard-stat-card:nth-child(2)
+.dashboard-action-btn {
+    background: #16804b;
+
+    border-color: #16804b;
+}
+
+
+.department-dashboard-page
+.dashboard-stat-card:nth-child(2)
+.dashboard-action-btn:hover {
+    background: #10693d;
+
+    border-color: #10693d;
+}
+
+
+/* =========================================================
+   DENIED BUTTON
+   ========================================================= */
+
+.department-dashboard-page
+.dashboard-stat-card:nth-child(3)
+.dashboard-action-btn {
+    background: #dc3545;
+
+    border-color: #dc3545;
+}
+
+
+.department-dashboard-page
+.dashboard-stat-card:nth-child(3)
+.dashboard-action-btn:hover {
+    background: #b82b39;
+
+    border-color: #b82b39;
+}
+
+
+/* =========================================================
+   SECURITY BOX
+   ========================================================= */
+
+.department-dashboard-page .dashboard-security-box {
+    width: 100%;
+
+    margin-top: 28px;
+
+    padding: 22px 25px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e2f1;
+    border-left: 5px solid #1769c2;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 18px rgba(20, 70, 120, 0.07);
+}
+
+
+.department-dashboard-page .dashboard-security-icon {
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #edf6ff;
+
+    border-radius: 11px;
+
+    font-size: 23px;
+}
+
+
+.department-dashboard-page .dashboard-security-box h3 {
+    margin: 0 0 5px;
+
+    color: #0b447f;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+
+.department-dashboard-page .dashboard-security-box p {
+    margin: 0;
+
+    color: #6683a5;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.department-dashboard-page .dashboard-footer {
+    width: 100%;
+
+    margin-top: 0;
+
+    background: #ffffff;
+
+    border-top: 1px solid #d5e2f1;
+}
+
+
+.department-dashboard-page .dashboard-footer-inner {
+    width: min(1150px, calc(100% - 40px));
+
+    min-height: 75px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: #6683a5;
+
+    font-size: 13px;
+}
+
+
+.department-dashboard-page .dashboard-footer-inner strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #0b447f;
+
+    font-weight: 700;
+}
+
+
+.department-dashboard-page
+.dashboard-footer-inner
+div > span {
+    display: block;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .department-dashboard-page .dashboard-card-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .department-dashboard-page .dashboard-top-inner {
+        width: calc(100% - 24px);
+
+
+        padding: 15px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    .department-dashboard-page .dashboard-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+
+    .department-dashboard-page .dashboard-brand-text h1 {
+        font-size: 23px;
+    }
+
+
+    .department-dashboard-page .dashboard-brand-text p {
+        font-size: 13px;
+    }
+
+
+    .department-dashboard-page
+    .dashboard-blue-strip-inner {
+        width: calc(100% - 24px);
+
+
+        padding: 9px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 4px;
+    }
+
+
+    .department-dashboard-page .dashboard-main {
+        width: calc(100% - 24px);
+
+        margin: 25px auto 40px;
+    }
+
+
+    .department-dashboard-page
+    .dashboard-page-heading {
+        flex-direction: column;
+    }
+
+
+    .department-dashboard-page
+    .dashboard-page-heading h2 {
+        font-size: 28px;
+    }
+
+
+    .department-dashboard-page
+    .dashboard-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .department-dashboard-page
+    .dashboard-stat-card {
+        min-height: 280px;
+    }
+
+
+    .department-dashboard-page
+    .dashboard-security-box {
+        align-items: flex-start;
+    }
+
+
+    .department-dashboard-page
+    .dashboard-footer-inner {
+        width: calc(100% - 24px);
+
+
+        padding: 18px 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}

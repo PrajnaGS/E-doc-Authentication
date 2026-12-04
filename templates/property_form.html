@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="page-title">
+    Property Transfer Application
+</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="form-section">
+
+        <h3>Current Owner Details</h3>
+
+        <label>Current Owner Name</label>
+        <input
+            type="text"
+            name="owner_name"
+            placeholder="Enter current owner name"
+            required
+        >
+
+        <label>Aadhaar Number</label>
+        <input
+            type="text"
+            name="owner_aadhaar"
+            placeholder="12-digit Aadhaar"
+            maxlength="12"
+            required
+        >
+
+    </div>
+
+    <div class="form-section">
+
+        <h3>Property Details</h3>
+
+        <label>Property ID</label>
+        <input
+            type="text"
+            name="property_id"
+            placeholder="Property ID"
+            required
+        >
+
+        <label>Survey Number</label>
+        <input
+            type="text"
+            name="survey_no"
+            placeholder="Survey Number"
+            required
+        >
+
+        <label>Property Type</label>
+
+        <select name="property_type" required>
+
+            <option value="">Select</option>
+
+            <option>Residential</option>
+
+            <option>Commercial</option>
+
+            <option>Agricultural</option>
+
+            <option>Industrial</option>
+
+        </select>
+
+        <label>Property Address</label>
+
+        <textarea
+            name="property_address"
+            rows="4"
+            placeholder="Complete Property Address"
+            required
+        ></textarea>
+
+    </div>
+
+    <div class="form-section">
+
+        <h3>New Owner Details</h3>
+
+        <label>Transfer To (New Owner)</label>
+        <input
+            type="text"
+            name="to_name"
+            placeholder="New owner name"
+            required
+        >
+
+        <label>New Owner Aadhaar</label>
+        <input
+            type="text"
+            name="new_owner_aadhaar"
+            maxlength="12"
+            placeholder="12-digit Aadhaar"
+            required
+        >
+
+    </div>
+
+    <div class="form-section">
+
+        <h3>Supporting Documents</h3>
+
+        <label>Upload Sale Deed (PDF)</label>
+        <input
+            type="file"
+            name="sale_deed"
+            accept=".pdf"
+        >
+
+        <label>Upload Encumbrance Certificate</label>
+        <input
+            type="file"
+            name="ec"
+            accept=".pdf"
+        >
+
+        <label>Additional Remarks</label>
+
+        <textarea
+            name="remarks"
+            rows="4"
+            placeholder="Any additional information"
+        ></textarea>
+
+    </div>
+
+    <button type="submit" class="primary">
+        Continue
+    </button>
+
+</form>
+
+{% endblock %}
